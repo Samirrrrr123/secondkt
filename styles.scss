@@ -1,0 +1,1035 @@
+// ===== ПЕРЕМЕННЫЕ =====
+// Цветовая палитра
+$primary-color: #6a11cb;
+$secondary-color: #2575fc;
+$accent-color: #ff4b2b;
+$dark-color: #1a1a2e;
+$light-color: #f8f9fa;
+$gray-color: #6c757d;
+$success-color: #28a745;
+$warning-color: #ffc107;
+
+// Шрифты
+$font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$font-headings: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+
+// Тени
+$shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+$shadow-md: 0 4px 8px rgba(0,0,0,0.15);
+$shadow-lg: 0 8px 16px rgba(0,0,0,0.2);
+
+// Отступы
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 2rem;
+$spacing-lg: 3rem;
+$spacing-xl: 5rem;
+
+// Миксины
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin transition($property: all, $duration: 0.3s) {
+  transition: $property $duration ease;
+}
+
+@mixin gradient-bg($angle: 135deg) {
+  background: linear-gradient($angle, $primary-color, $secondary-color);
+}
+
+@mixin card-style {
+  background: white;
+  border-radius: 12px;
+  box-shadow: $shadow-md;
+  overflow: hidden;
+  @include transition();
+}
+
+@mixin responsive($breakpoint) {
+  @if $breakpoint == tablet {
+    @media (max-width: 992px) { @content; }
+  }
+  @if $breakpoint == mobile {
+    @media (max-width: 768px) { @content; }
+  }
+  @if $breakpoint == small {
+    @media (max-width: 576px) { @content; }
+  }
+}
+
+// ===== ОБЩИЕ СТИЛИ =====
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-main;
+  line-height: 1.6;
+  color: $dark-color;
+  background-color: $light-color;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-sm;
+  
+  @include responsive(tablet) {
+    padding: 0 $spacing-xs;
+  }
+}
+
+// ===== ШАПКА =====
+.main-header {
+  @include gradient-bg();
+  color: white;
+  padding: $spacing-sm $spacing-lg;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: $shadow-lg;
+  
+  @include responsive(mobile) {
+    padding: $spacing-xs $spacing-sm;
+  }
+  
+  .logo-container {
+    display: inline-block;
+    
+    h1 {
+      font-family: $font-headings;
+      font-size: 2.2rem;
+      margin-bottom: $spacing-xs;
+      
+      i {
+        margin-right: $spacing-xs;
+      }
+      
+      @include responsive(mobile) {
+        font-size: 1.5rem;
+      }
+    }
+    
+    .tagline {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+  }
+  
+  .main-nav {
+    float: right;
+    
+    @include responsive(mobile) {
+      float: none;
+      display: none;
+      width: 100%;
+      margin-top: $spacing-sm;
+      
+      &.show {
+        display: block;
+      }
+    }
+    
+    ul {
+      list-style: none;
+      display: flex;
+      gap: $spacing-md;
+      
+      @include responsive(mobile) {
+        flex-direction: column;
+        gap: $spacing-sm;
+      }
+      
+      li {
+        .nav-link {
+          color: white;
+          text-decoration: none;
+          font-weight: 500;
+          padding: $spacing-xs $spacing-sm;
+          border-radius: 6px;
+          @include transition();
+          
+          i {
+            margin-right: 5px;
+          }
+          
+          &:hover {
+            background-color: rgba(255,255,255,0.2);
+          }
+          
+          &.cart-btn {
+            background-color: $accent-color;
+            
+            &:hover {
+              background-color: darken($accent-color, 10%);
+            }
+            
+            .cart-count {
+              background-color: white;
+              color: $accent-color;
+              border-radius: 50%;
+              padding: 2px 6px;
+              font-size: 0.8rem;
+              margin-left: 5px;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    
+    @include responsive(mobile) {
+      display: block;
+      position: absolute;
+      right: $spacing-sm;
+      top: $spacing-sm;
+    }
+  }
+}
+
+// ===== ГЛАВНЫЙ БАННЕР =====
+.hero-banner {
+  @include gradient-bg(120deg);
+  color: white;
+  padding: $spacing-xl $spacing-lg;
+  border-radius: 20px;
+  margin: $spacing-lg 0;
+  position: relative;
+  overflow: hidden;
+  
+  @include responsive(mobile) {
+    padding: $spacing-lg $spacing-sm;
+    text-align: center;
+  }
+  
+  .banner-content {
+    position: relative;
+    z-index: 2;
+    
+    .banner-title {
+      font-size: 3rem;
+      margin-bottom: $spacing-sm;
+      font-family: $font-headings;
+      
+      @include responsive(mobile) {
+        font-size: 2rem;
+      }
+    }
+    
+    .banner-text {
+      font-size: 1.2rem;
+      margin-bottom: $spacing-md;
+      opacity: 0.9;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background-color: white;
+      color: $primary-color;
+      text-decoration: none;
+      padding: $spacing-sm $spacing-md;
+      border-radius: 50px;
+      font-weight: bold;
+      @include transition();
+      
+      i {
+        margin-left: 5px;
+        @include transition();
+      }
+      
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: $shadow-lg;
+        
+        i {
+          transform: translateX(5px);
+        }
+      }
+    }
+  }
+  
+  .banner-badge {
+    position: absolute;
+    right: $spacing-lg;
+    top: $spacing-lg;
+    background-color: $accent-color;
+    padding: $spacing-sm;
+    border-radius: 10px;
+    transform: rotate(15deg);
+    
+    .badge-text {
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    @include responsive(mobile) {
+      position: relative;
+      right: auto;
+      top: auto;
+      display: inline-block;
+      margin-top: $spacing-sm;
+      transform: rotate(0);
+    }
+  }
+}
+
+// ===== КАТАЛОГ ИГР =====
+.section-title {
+  font-family: $font-headings;
+  font-size: 2.2rem;
+  margin-bottom: $spacing-xs;
+  color: $dark-color;
+  
+  @include responsive(mobile) {
+    font-size: 1.8rem;
+  }
+}
+
+.section-subtitle {
+  color: $gray-color;
+  margin-bottom: $spacing-md;
+  font-size: 1.1rem;
+}
+
+.catalog-section {
+  margin: $spacing-xl 0;
+  
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: $spacing-md;
+    
+    @include responsive(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include responsive(mobile) {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .game-card {
+    @include card-style();
+    
+    &:hover {
+      transform: translateY(-10px);
+      box-shadow: $shadow-lg;
+    }
+    
+    &.featured {
+      border: 3px solid $accent-color;
+    }
+    
+    .game-image {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      
+      .game-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        @include transition(transform, 0.5s);
+      }
+      
+      &:hover .game-img {
+        transform: scale(1.05);
+      }
+      
+      .game-platform {
+        position: absolute;
+        top: $spacing-sm;
+        left: $spacing-sm;
+        background-color: rgba(0,0,0,0.7);
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        
+        i {
+          margin-right: 3px;
+        }
+      }
+      
+      .game-discount, .game-bestseller, .game-new {
+        position: absolute;
+        top: $spacing-sm;
+        right: $spacing-sm;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 0.8rem;
+      }
+      
+      .game-discount {
+        background-color: $accent-color;
+        color: white;
+      }
+      
+      .game-bestseller {
+        background-color: $warning-color;
+        color: $dark-color;
+      }
+      
+      .game-new {
+        background-color: $success-color;
+        color: white;
+      }
+    }
+    
+    .game-info {
+      padding: $spacing-md;
+      
+      .game-title {
+        font-size: 1.4rem;
+        margin-bottom: $spacing-xs;
+        color: $dark-color;
+      }
+      
+      .game-description {
+        color: $gray-color;
+        margin-bottom: $spacing-sm;
+        font-size: 0.95rem;
+      }
+      
+      .game-rating {
+        margin-bottom: $spacing-sm;
+        
+        i {
+          color: $warning-color;
+          margin-right: 2px;
+        }
+        
+        .rating-text {
+          margin-left: 5px;
+          color: $gray-color;
+          font-size: 0.9rem;
+        }
+      }
+      
+      .game-price {
+        margin-bottom: $spacing-sm;
+        
+        .old-price {
+          text-decoration: line-through;
+          color: $gray-color;
+          margin-right: $spacing-xs;
+          font-size: 0.9rem;
+        }
+        
+        .current-price {
+          font-size: 1.5rem;
+          font-weight: bold;
+          color: $accent-color;
+        }
+      }
+      
+      .add-to-cart {
+        width: 100%;
+        padding: $spacing-sm;
+        background-color: $primary-color;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        @include transition();
+        
+        i {
+          margin-right: 5px;
+        }
+        
+        &:hover {
+          background-color: darken($primary-color, 10%);
+        }
+        
+        &.added {
+          background-color: $success-color;
+        }
+      }
+      
+      .game-details {
+        display: block;
+        text-align: center;
+        margin-top: $spacing-sm;
+        color: $secondary-color;
+        text-decoration: none;
+        font-size: 0.9rem;
+        @include transition();
+        
+        i {
+          margin-left: 3px;
+          @include transition();
+        }
+        
+        &:hover {
+          color: darken($secondary-color, 20%);
+          
+          i {
+            transform: translateX(3px);
+          }
+        }
+      }
+    }
+  }
+}
+
+// ===== БОКОВАЯ ПАНЕЛЬ =====
+.sidebar {
+  margin: $spacing-xl 0;
+  
+  .sidebar-card {
+    @include card-style();
+    margin-bottom: $spacing-md;
+    padding: $spacing-md;
+    
+    h3 {
+      color: $primary-color;
+      margin-bottom: $spacing-sm;
+      
+      i {
+        margin-right: $spacing-xs;
+      }
+    }
+    
+    &.promotions {
+      border-top: 4px solid $accent-color;
+      
+      .promo-list {
+        list-style: none;
+        
+        li {
+          padding: $spacing-xs 0;
+          border-bottom: 1px solid rgba(0,0,0,0.1);
+          
+          &:last-child {
+            border-bottom: none;
+          }
+          
+          i {
+            color: $success-color;
+            margin-right: $spacing-xs;
+          }
+        }
+      }
+    }
+    
+    &.newsletter {
+      .subscribe-form {
+        margin-top: $spacing-sm;
+        
+        input {
+          width: 100%;
+          padding: $spacing-sm;
+          border: 1px solid $gray-color;
+          border-radius: 8px;
+          margin-bottom: $spacing-sm;
+        }
+        
+        button {
+          width: 100%;
+          padding: $spacing-sm;
+          background-color: $secondary-color;
+          color: white;
+          border: none;
+          border-radius: 8px;
+          font-weight: bold;
+          cursor: pointer;
+          @include transition();
+          
+          &:hover {
+            background-color: darken($secondary-color, 10%);
+          }
+        }
+      }
+    }
+    
+    &.platforms {
+      .platform-icons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-sm;
+        
+        .platform-icon {
+          flex: 1;
+          min-width: 80px;
+          text-align: center;
+          padding: $spacing-sm;
+          border-radius: 8px;
+          font-weight: bold;
+          
+          &.pc {
+            background-color: #0078d7;
+            color: white;
+          }
+          
+          &.ps {
+            background-color: #006fcd;
+            color: white;
+          }
+          
+          &.xbox {
+            background-color: #107c10;
+            color: white;
+          }
+          
+          &.switch {
+            background-color: #e60012;
+            color: white;
+          }
+          
+          i {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ===== О КОМПАНИИ =====
+.about-section {
+  margin: $spacing-xl 0;
+  
+  .about-content {
+    display: flex;
+    gap: $spacing-xl;
+    align-items: center;
+    
+    @include responsive(tablet) {
+      flex-direction: column;
+      gap: $spacing-md;
+    }
+    
+    .about-text {
+      flex: 2;
+      
+      p {
+        margin-bottom: $spacing-sm;
+        font-size: 1.1rem;
+      }
+      
+      .about-features {
+        list-style: none;
+        margin-top: $spacing-md;
+        
+        li {
+          padding: $spacing-sm;
+          background-color: rgba($primary-color, 0.1);
+          margin-bottom: $spacing-xs;
+          border-radius: 8px;
+          
+          i {
+            color: $primary-color;
+            margin-right: $spacing-xs;
+          }
+        }
+      }
+    }
+    
+    .about-stats {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: $spacing-md;
+      
+      .stat-item {
+        text-align: center;
+        padding: $spacing-md;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: $shadow-sm;
+        
+        .stat-number {
+          display: block;
+          font-size: 2.5rem;
+          font-weight: bold;
+          color: $primary-color;
+          margin-bottom: $spacing-xs;
+        }
+        
+        .stat-text {
+          color: $gray-color;
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}
+
+// ===== КОНТАКТНАЯ ФОРМА =====
+.contact-section {
+  margin: $spacing-xl 0;
+  
+  .contact-container {
+    display: flex;
+    gap: $spacing-xl;
+    
+    @include responsive(tablet) {
+      flex-direction: column;
+      gap: $spacing-md;
+    }
+  }
+  
+  .contact-form {
+    flex: 1;
+    
+    .form-group {
+      margin-bottom: $spacing-md;
+      
+      label {
+        display: block;
+        margin-bottom: $spacing-xs;
+        font-weight: bold;
+        color: $dark-color;
+        
+        i {
+          margin-right: $spacing-xs;
+          color: $primary-color;
+        }
+      }
+      
+      input, textarea, select {
+        width: 100%;
+        padding: $spacing-sm;
+        border: 2px solid rgba(0,0,0,0.1);
+        border-radius: 8px;
+        font-family: $font-main;
+        @include transition();
+        
+        &:focus {
+          outline: none;
+          border-color: $primary-color;
+        }
+      }
+      
+      textarea {
+        resize: vertical;
+      }
+    }
+    
+    .submit-btn {
+      width: 100%;
+      padding: $spacing-md;
+      @include gradient-bg();
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      @include transition();
+      
+      i {
+        margin-right: $spacing-xs;
+      }
+      
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: $shadow-lg;
+      }
+    }
+  }
+  
+  .contact-info {
+    flex: 1;
+    padding: $spacing-md;
+    background-color: rgba($primary-color, 0.05);
+    border-radius: 12px;
+    
+    h3 {
+      color: $primary-color;
+      margin-bottom: $spacing-md;
+      
+      i {
+        margin-right: $spacing-xs;
+      }
+    }
+    
+    address {
+      font-style: normal;
+      margin-bottom: $spacing-md;
+      
+      p {
+        margin-bottom: $spacing-sm;
+        
+        i {
+          color: $primary-color;
+          margin-right: $spacing-xs;
+          width: 20px;
+          text-align: center;
+        }
+        
+        a {
+          color: $secondary-color;
+          text-decoration: none;
+          @include transition();
+          
+          &:hover {
+            color: darken($secondary-color, 20%);
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+    
+    .social-links {
+      display: flex;
+      gap: $spacing-sm;
+      margin-top: $spacing-md;
+      
+      .social-link {
+        @include flex-center();
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        color: white;
+        font-size: 1.2rem;
+        @include transition();
+        
+        &:hover {
+          transform: translateY(-3px);
+        }
+        
+        &.vk {
+          background-color: #4c75a3;
+          
+          &:hover {
+            background-color: darken(#4c75a3, 10%);
+          }
+        }
+        
+        &.tg {
+          background-color: #2aabee;
+          
+          &:hover {
+            background-color: darken(#2aabee, 10%);
+          }
+        }
+        
+        &.youtube {
+          background-color: #ff0000;
+          
+          &:hover {
+            background-color: darken(#ff0000, 10%);
+          }
+        }
+        
+        &.discord {
+          background-color: #5865f2;
+          
+          &:hover {
+            background-color: darken(#5865f2, 10%);
+          }
+        }
+      }
+    }
+  }
+}
+
+// ===== ПОДВАЛ =====
+.main-footer {
+  background-color: $dark-color;
+  color: white;
+  padding: $spacing-xl 0;
+  margin-top: $spacing-xl;
+  
+  .footer-content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-xl;
+    margin-bottom: $spacing-xl;
+    
+    @include responsive(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include responsive(mobile) {
+      grid-template-columns: 1fr;
+    }
+    
+    .footer-section {
+      h3 {
+        color: white;
+        margin-bottom: $spacing-md;
+        font-size: 1.2rem;
+        
+        i {
+          margin-right: $spacing-xs;
+          color: $secondary-color;
+        }
+      }
+      
+      p {
+        color: rgba(255,255,255,0.7);
+        margin-bottom: $spacing-sm;
+        line-height: 1.5;
+      }
+      
+      ul {
+        list-style: none;
+        
+        li {
+          margin-bottom: $spacing-xs;
+          
+          a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            @include transition();
+            
+            &:hover {
+              color: white;
+              padding-left: 5px;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .footer-bottom {
+    text-align: center;
+    padding-top: $spacing-md;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    
+    p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      margin-bottom: $spacing-xs;
+    }
+  }
+}
+
+// ===== АДАПТИВНОСТЬ =====
+@include responsive(tablet) {
+  .container {
+    padding: 0 $spacing-sm;
+  }
+  
+  .hero-banner {
+    .banner-title {
+      font-size: 2.5rem;
+    }
+  }
+  
+  .catalog-section {
+    .games-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+@include responsive(mobile) {
+  .main-header {
+    .logo-container h1 {
+      font-size: 1.5rem;
+    }
+    
+    .main-nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background-color: $primary-color;
+      padding: $spacing-sm;
+      
+      ul {
+        flex-direction: column;
+      }
+    }
+  }
+  
+  .hero-banner {
+    .banner-title {
+      font-size: 1.8rem;
+    }
+    
+    .banner-text {
+      font-size: 1rem;
+    }
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .catalog-section {
+    .games-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .about-section {
+    .about-content {
+      flex-direction: column;
+    }
+  }
+  
+  .contact-section {
+    .contact-container {
+      flex-direction: column;
+    }
+  }
+  
+  .main-footer {
+    .footer-content {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// ===== УТИЛИТЫ =====
+.hidden {
+  display: none !important;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-1 { margin-top: $spacing-xs; }
+.mt-2 { margin-top: $spacing-sm; }
+.mt-3 { margin-top: $spacing-md; }
+.mt-4 { margin-top: $spacing-lg; }
+.mt-5 { margin-top: $spacing-xl; }
+
+.mb-1 { margin-bottom: $spacing-xs; }
+.mb-2 { margin-bottom: $spacing-sm; }
+.mb-3 { margin-bottom: $spacing-md; }
+.mb-4 { margin-bottom: $spacing-lg; }
+.mb-5 { margin-bottom: $spacing-xl; }
+
+// ===== АНИМАЦИИ =====
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}

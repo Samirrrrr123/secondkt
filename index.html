@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameBox - Магазин игр</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="main-header">
+        <div class="logo-container">
+            <h1><i class="fas fa-gamepad"></i> GameBox</h1>
+            <p class="tagline">Лучшие игры для всех платформ</p>
+        </div>
+        
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#main" class="nav-link"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="#catalog" class="nav-link"><i class="fas fa-store"></i> Каталог</a></li>
+                <li><a href="#about" class="nav-link"><i class="fas fa-info-circle"></i> О нас</a></li>
+                <li><a href="#contacts" class="nav-link"><i class="fas fa-address-book"></i> Контакты</a></li>
+                <li><a href="#cart" class="nav-link cart-btn"><i class="fas fa-shopping-cart"></i> Корзина <span class="cart-count">3</span></a></li>
+            </ul>
+        </nav>
+        
+        <button class="menu-toggle" aria-label="Меню">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main class="container">
+        <!-- Баннер -->
+        <section id="main" class="hero-banner">
+            <div class="banner-content">
+                <h2 class="banner-title">Новые поступления сезона</h2>
+                <p class="banner-text">Только что добавлены свежие игры с эксклюзивными скидками!</p>
+                <a href="#catalog" class="cta-button">Смотреть каталог <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="banner-badge">
+                <span class="badge-text">СКИДКА -30%</span>
+            </div>
+        </section>
+
+        <!-- Каталог игр -->
+        <section id="catalog" class="catalog-section">
+            <h2 class="section-title">Популярные игры</h2>
+            <p class="section-subtitle">Выбери свою следующую игру</p>
+            
+            <div class="games-grid">
+                <article class="game-card">
+                    <div class="game-image">
+                        <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/8eb22880815973.5cec6bcf6cc36.jpg" alt="Cyberpunk 2077" class="game-img">
+                        <span class="game-platform"><i class="fab fa-windows"></i> PC</span>
+                        <span class="game-discount">-25%</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Cyberpunk 2077</h3>
+                        <p class="game-description">Ролевая игра в открытом мире будущего от создателей Ведьмака</p>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span class="rating-text">4.2/5</span>
+                        </div>
+                        <div class="game-price">
+                            <span class="old-price">3999 руб.</span>
+                            <span class="current-price">2999 руб.</span>
+                        </div>
+                        <button class="add-to-cart"><i class="fas fa-cart-plus"></i> В корзину</button>
+                        <a href="#" class="game-details">Подробнее <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="game-card featured">
+                    <div class="game-image">
+                        <img src="https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/eldenringtarnishededition/2x1_NSwitch2_EldenRing.jpg" alt="Elden Ring" class="game-img">
+                        <span class="game-platform"><i class="fas fa-playstation"></i> PS5</span>
+                        <span class="game-bestseller">ХИТ</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Elden Ring</h3>
+                        <p class="game-description">Фэнтези с открытым миром от создателей Dark Souls</p>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="rating-text">4.8/5</span>
+                        </div>
+                        <div class="game-price">
+                            <span class="current-price">3499 руб.</span>
+                        </div>
+                        <button class="add-to-cart"><i class="fas fa-cart-plus"></i> В корзину</button>
+                        <a href="#" class="game-details">Подробнее <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="game-card">
+                    <div class="game-image">
+                        <img src="https://cdn-www.bluestacks.com/bs-images/fifamobile.jpg" alt="FIFA 24" class="game-img">
+                        <span class="game-platform"><i class="fab fa-xbox"></i> Xbox</span>
+                        <span class="game-new">NEW</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">FIFA 24</h3>
+                        <p class="game-description">Самый реалистичный футбольный симулятор с новыми командами</p>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span class="rating-text">4.0/5</span>
+                        </div>
+                        <div class="game-price">
+                            <span class="old-price">2999 руб.</span>
+                            <span class="current-price">2499 руб.</span>
+                        </div>
+                        <button class="add-to-cart"><i class="fas fa-cart-plus"></i> В корзину</button>
+                        <a href="#" class="game-details">Подробнее <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Боковая панель с акциями -->
+        <aside class="sidebar">
+            <div class="sidebar-card promotions">
+                <h3><i class="fas fa-percentage"></i> Акции недели</h3>
+                <ul class="promo-list">
+                    <li><i class="fas fa-check-circle"></i> Скидка 20% на игры старше года</li>
+                    <li><i class="fas fa-check-circle"></i> Купи 2 игры - получи третью в подарок</li>
+                    <li><i class="fas fa-check-circle"></i> Бесплатная доставка от 5000 руб.</li>
+                    <li><i class="fas fa-check-circle"></i> Бонусные баллы за каждый заказ</li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-card newsletter">
+                <h3><i class="fas fa-newspaper"></i> Подписка</h3>
+                <p>Узнавай первым о скидках и новинках!</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Ваш email" required>
+                    <button type="submit">Подписаться</button>
+                </form>
+            </div>
+            
+            <div class="sidebar-card platforms">
+                <h3><i class="fas fa-gamepad"></i> Платформы</h3>
+                <div class="platform-icons">
+                    <span class="platform-icon pc"><i class="fab fa-windows"></i> PC</span>
+                    <span class="platform-icon ps"><i class="fab fa-playstation"></i> PS5</span>
+                    <span class="platform-icon xbox"><i class="fab fa-xbox"></i> Xbox</span>
+                    <span class="platform-icon switch"><i class="fas fa-gamepad"></i> Switch</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- О компании -->
+        <section id="about" class="about-section">
+            <h2 class="section-title">О магазине GameBox</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Мы работаем с 2010 года и предлагаем лицензионные игры для всех популярных платформ.</p>
+                    <p>В нашем ассортименте более 5000 игр различных жанров от инди-проектов до AAA-хитов.</p>
+                    <ul class="about-features">
+                        <li><i class="fas fa-shield-alt"></i> 100% лицензионные ключи</li>
+                        <li><i class="fas fa-shipping-fast"></i> Мгновенная доставка</li>
+                        <li><i class="fas fa-headset"></i> Поддержка 24/7</li>
+                        <li><i class="fas fa-undo"></i> Возврат в течение 14 дней</li>
+                    </ul>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">14+</span>
+                        <span class="stat-text">Лет на рынке</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">5000+</span>
+                        <span class="stat-text">Игр в каталоге</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50K+</span>
+                        <span class="stat-text">Довольных клиентов</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контактная форма -->
+        <section id="contacts" class="contact-section">
+            <h2 class="section-title">Связаться с нами</h2>
+            <div class="contact-container">
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Имя:</label>
+                        <input type="text" id="name" name="name" required placeholder="Ваше имя">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email:</label>
+                        <input type="email" id="email" name="email" required placeholder="example@mail.ru">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message"><i class="fas fa-comment"></i> Сообщение:</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Ваш вопрос или отзыв..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="topic"><i class="fas fa-tag"></i> Тема:</label>
+                        <select id="topic" name="topic">
+                            <option value="support">Техподдержка</option>
+                            <option value="order">Вопрос по заказу</option>
+                            <option value="cooperation">Сотрудничество</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Отправить сообщение</button>
+                </form>
+                
+                <div class="contact-info">
+                    <h3><i class="fas fa-map-marker-alt"></i> Контактная информация</h3>
+                    <address>
+                        <p><i class="fas fa-envelope"></i> Email: <a href="mailto:info@gamebox.ru">info@gamebox.ru</a></p>
+                        <p><i class="fas fa-phone"></i> Телефон: <a href="tel:+78005553535">8-800-555-35-35</a></p>
+                        <p><i class="fas fa-clock"></i> Время работы: 9:00 - 21:00 ежедневно</p>
+                        <p><i class="fab fa-vk"></i> ВКонтакте: <a href="#">vk.com/gamebox</a></p>
+                        <p><i class="fab fa-telegram"></i> Telegram: <a href="#">@gamebox_support</a></p>
+                    </address>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link vk"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link tg"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link discord"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-gamepad"></i> GameBox</h3>
+                <p>Магазин лицензионных игр для всех платформ. Работаем с 2010 года.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Быстрые ссылки</h3>
+                <ul>
+                    <li><a href="#main">Главная</a></li>
+                    <li><a href="#catalog">Каталог игр</a></li>
+                    <li><a href="#about">О компании</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Платформы</h3>
+                <ul>
+                    <li><a href="#">Игры для PC</a></li>
+                    <li><a href="#">Игры для PlayStation</a></li>
+                    <li><a href="#">Игры для Xbox</a></li>
+                    <li><a href="#">Игры для Nintendo</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Помощь</h3>
+                <ul>
+                    <li><a href="#">Доставка и оплата</a></li>
+                    <li><a href="#">Возврат товара</a></li>
+                    <li><a href="#">Вопросы и ответы</a></li>
+                    <li><a href="#">Политика конфиденциальности</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 GameBox. Все права защищены.</p>
+            <p>Все названия игр и логотипы являются собственностью их правообладателей.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Простой JS для мобильного меню
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.main-nav').classList.toggle('show');
+        });
+        
+        // Добавление в корзину
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const countElement = document.querySelector('.cart-count');
+                let count = parseInt(countElement.textContent);
+                count++;
+                countElement.textContent = count;
+                
+                this.innerHTML = '<i class="fas fa-check"></i> Добавлено';
+                this.classList.add('added');
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-cart-plus"></i> В корзину';
+                    this.classList.remove('added');
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
